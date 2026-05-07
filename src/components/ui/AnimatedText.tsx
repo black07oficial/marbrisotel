@@ -21,7 +21,7 @@ export function AnimatedText({ text, className, as: Component = "h2", once = fal
       opacity: 1,
       transition: { staggerChildren: 0.12, delayChildren: 0.04 * i },
     }),
-  };
+  } as const;
 
   const child = {
     visible: {
@@ -42,7 +42,7 @@ export function AnimatedText({ text, className, as: Component = "h2", once = fal
         stiffness: 100,
       },
     },
-  };
+  } as const;
 
   const MotionComponent = motion.create(Component as any);
 
