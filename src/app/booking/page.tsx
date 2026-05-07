@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -38,7 +39,7 @@ const availableRooms = [
   }
 ];
 
-export default function BookingPage() {
+function BookingContent() {
   const searchParams = useSearchParams();
   const checkin = searchParams.get("checkin");
   const checkout = searchParams.get("checkout");
@@ -51,7 +52,7 @@ export default function BookingPage() {
   };
 
   return (
-    <main className="bg-[var(--color-offwhite)] min-h-screen relative">
+    <>
       <Header />
       
       {/* Mini Hero */}
@@ -144,6 +145,20 @@ export default function BookingPage() {
       </div>
 
       <Footer />
+    </>
+  );
+}
+
+export default function BookingPage() {
+  return (
+    <main className="bg-[var(--color-offwhite)] min-h-screen relative">
+      <Suspense fallback={
+        <div className="min-h-screen flex items-center justify-center bg-[var(--color-primary)]">
+          <div className="text-white font-serif text-2xl animate-pulse">Carregando...</div>
+        </div>
+      }>
+        <BookingContent />
+      </Suspense>
     </main>
   );
 }
